@@ -11,6 +11,8 @@ A digital planner for December 2026 to December 2027, made to look and feel like
 
 The download starts straight away (about 43 MB). Every version is on the [Releases page](https://github.com/danica94/yulan-planner/releases/latest).
 
+Want to change the font or the code? You don't need the app above; see [Changing the code yourself](#changing-the-code-yourself).
+
 > [!IMPORTANT]
 > **macOS blocks the first launch. This is expected and the app is safe.** You will see "'Magnolia Planner' Not Opened", because the author has not paid for Apple's notarization. Do this once and it opens normally from then on:
 >
@@ -78,18 +80,63 @@ Everything written in the screenshots is sample content.
 
 **The English and Chinese versions** are separate apps. You can install both; each keeps its own writing, and they cannot see each other's.
 
-## Building it yourself
+## Changing the code yourself
 
-You need Python 3. The Mac app also needs the Xcode Command Line Tools (run `xcode-select --install` in Terminal).
+First, which one do you want?
+
+| You want to | Download | Where |
+|---|---|---|
+| Just use the planner | The finished app (`.zip`) | The Download links at the top of this page, or the [Releases page](https://github.com/danica94/yulan-planner/releases/latest) |
+| Change the font, the look or how it works | The source code | The green **Code** button on the repository page → **Download ZIP** |
+
+The app on the Releases page is finished and can't be edited. To change something, download the source code, build your own app from it, and replace the old one.
+
+### 1. Download the source code
+
+Open the [repository page](https://github.com/danica94/yulan-planner), click the green **Code** button above the file list, choose **Download ZIP**, and unzip it. You don't need a GitHub account or git. If you use git: `git clone https://github.com/danica94/yulan-planner.git`.
+
+### 2. Install the tools (once)
+
+Run `xcode-select --install` in Terminal and follow the prompts. It installs everything needed to build the app, Python 3 included.
+
+### 3. Make your changes
+
+| To change | Edit |
+|---|---|
+| The handwriting font | Put a `.ttf` you have the right to use at `fonts/hand.ttf`; see [fonts/README.md](fonts/README.md) |
+| The pages: look, wording, layout and features | `web/book.html` |
+| The English wording | `i18n/en.py` |
+| The covers and illustrations | `art/` |
+| The book on the desktop, saving, backups and export | `mac/main.swift` |
+
+What every file does is listed under [Files](#files).
+
+### 4. Build it
+
+In Terminal, type `cd ` (with a space), drag the unzipped folder into the Terminal window and press Return. Then run:
 
 | Command | Builds |
 |---|---|
-| `python3 build.py --en` | English web version, `build/Magnolia Planner.html` |
-| `python3 build.py` | Chinese web version, `build/玉兰手帐.html` |
 | `python3 build.py --mac --en` | English Mac app, `build/Magnolia Planner.app` |
 | `python3 build.py --mac` | Chinese Mac app, `build/玉兰手帐.app` |
+| `python3 build.py --en` | English web version, `build/Magnolia Planner.html` |
+| `python3 build.py` | Chinese web version, `build/玉兰手帐.html` |
 
-Open a web version in Chrome or Safari; it does not save anything and is only for trying the planner out. A Mac app you build yourself opens without the macOS warning.
+Open a web version in Chrome or Safari to check your changes; it does not save anything.
+
+### 5. Replace the app you installed
+
+1. To be safe, right-click the book on your desktop and choose Export everything.
+2. Right-click the book again and choose Quit and remove from desktop.
+3. Drag the new app from the `build` folder into Applications and choose Replace.
+4. Open the new app.
+
+**Your writing is kept.** An app you build reads the same folder as the downloaded one, so everything you wrote is still there. An app you build yourself also opens without the macOS warning.
+
+### Good to know
+
+- **When a new official version comes out, your own build will also say a new version is available.** If you click Download and replace your app with it, your changes (a different font, say) are gone. To get the new version and keep your changes, download the new source code, make your changes again and rebuild. To stop the prompt, search `mac/main.swift` for `self.checkUpdate()`, delete the two lines it appears on, and rebuild.
+- You may use your changed version yourself and share it for non-commercial use, but not use it commercially; see [License](#license).
 
 ## Fonts
 

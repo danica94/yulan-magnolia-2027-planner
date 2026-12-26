@@ -11,6 +11,8 @@
 
 点了就会开始下载，约 43 MB。所有版本都在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest)。
 
+想换字体、自己改代码的话，不用下载上面的 app，看"[想自己改代码](#想自己改代码)"。
+
 > [!IMPORTANT]
 > **第一次打开会被 macOS 拦下，这是正常的，不是病毒。**会弹出"未打开'玉兰手帐'"的提示，原因是我没有付费做苹果的签名认证。按下面做一次，以后就能正常打开：
 >
@@ -79,18 +81,63 @@
 
 **中文版和英文版**是两个独立的 app，可以都装上。它们的内容分开存，互相看不到。
 
-## 自己生成
+## 想自己改代码
 
-需要 Python 3。如果要生成桌面版，还需要装 Xcode 命令行工具（在"终端"里运行 `xcode-select --install`）。
+先分清你要的是哪一种：
+
+| 你想 | 下载什么 | 在哪里下载 |
+|---|---|---|
+| 直接用这本手帐 | 做好的 app（`.zip`） | 页面最上面的"下载"链接，或者 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest) |
+| 换字体、改样子、改功能 | 源码 | 仓库主页上绿色的 **Code** 按钮 → **Download ZIP** |
+
+Releases 里的 app 是做好的成品，没法直接改。想改的话，要下载源码，改完以后自己生成一个新的 app，再把旧的换掉。
+
+### 1. 下载源码
+
+打开[仓库主页](https://github.com/danica94/yulan-planner)，点文件列表上方绿色的 **Code** 按钮，选 **Download ZIP**，然后解压。不用注册 GitHub，也不用会 git。会用 git 的话，也可以直接 `git clone https://github.com/danica94/yulan-planner.git`。
+
+### 2. 装好工具（只需要装一次）
+
+在"终端"里运行 `xcode-select --install`，按提示安装。生成 app 需要的工具（包括 Python 3）会一起装好。
+
+### 3. 改你想改的地方
+
+| 想改什么 | 改哪里 |
+|---|---|
+| 写字用的字体 | 把你有权使用的字体文件放到 `fonts/hand.ttf`，见 [fonts/README.md](fonts/README.md) |
+| 页面的样子、文字、排版和功能 | `web/book.html` |
+| 英文版里的文字 | `i18n/en.py` |
+| 封面和插画 | `art/` |
+| 桌面上的小书、保存、备份、导出 | `mac/main.swift` |
+
+每个文件是做什么的，见下面的"[文件结构](#文件结构)"。
+
+### 4. 生成
+
+在"终端"里先输入 `cd `（cd 后面加一个空格），把解压出来的文件夹拖进终端窗口，按回车。然后运行下面的命令：
 
 | 命令 | 生成的文件 |
 |---|---|
-| `python3 build.py` | 中文网页版 `build/玉兰手帐.html` |
-| `python3 build.py --en` | 英文网页版 `build/Magnolia Planner.html` |
 | `python3 build.py --mac` | 中文桌面版 `build/玉兰手帐.app` |
 | `python3 build.py --mac --en` | 英文桌面版 `build/Magnolia Planner.app` |
+| `python3 build.py` | 中文网页版 `build/玉兰手帐.html` |
+| `python3 build.py --en` | 英文网页版 `build/Magnolia Planner.html` |
 
-网页版用 Chrome 或 Safari 打开就能看，但写的东西不会保存，只适合先看看效果。自己生成的桌面版，打开时不会被系统拦下。
+网页版用 Chrome 或 Safari 打开就能看，但写的东西不会保存，适合改完先看看效果。
+
+### 5. 换掉已经装好的 app
+
+1. 保险起见，先右键桌面上的小书，选"一键导出"，备份一份内容。
+2. 再右键小书，选"退出，并从桌面收起"。
+3. 把 `build` 文件夹里新生成的 app 拖进"应用程序"，提示已有同名文件时选"替换"。
+4. 打开新的 app。
+
+**写过的内容不会丢。**自己生成的 app 和下载的 app 读的是同一个存放记录的文件夹，换了以后内容都还在。自己生成的 app 打开时也不会被系统拦下。
+
+### 要注意的
+
+- **我发新版本时，你自己生成的 app 也会弹出"有新版本"的提示。**如果点"去下载"，并用下载的 app 替换，你改过的地方（比如换的字体）就没了。想用新版又想保留修改，就下载新的源码，把你的修改再做一遍，重新生成。不想收到提示的话，在 `mac/main.swift` 里搜索 `self.checkUpdate()`，把出现它的两行删掉，再重新生成。
+- 改过的版本可以自己用，也可以分享给别人非商业使用，但不能商用，见下面的"[许可证](#许可证)"。
 
 ## 字体
 
