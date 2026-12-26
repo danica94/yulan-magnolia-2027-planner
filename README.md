@@ -36,7 +36,7 @@ Everything written in the screenshots is sample content.
 4. **Tabs on the right:** 🔍 is search, Today brings you back to today, and the twelve months below take you to that month.
 5. **Mood magnolia:** click the magnolia beside the date to go from bud to half open to full bloom; click again to take it off. Each day's bloom also shows on the week and month pages.
 6. **To-dos:** click the circle to tick an item off with a vermilion stroke; the item is then struck through. If something was left unfinished last time, today's page asks whether to carry it over; it only moves when you click, and you can undo it.
-7. **Week page:** one box per day, one plan per line. Each line also appears in that day's To do list, and editing either one changes both.
+7. **Week page:** one box per day, one plan per line. Each line also appears in that day's Other to do, and editing either one changes both.
 8. **Month page:** the right-hand page lists what you wrote on each day of the month, week by week; click a day to turn to it. Type in the search box to see results from the whole year.
 9. **Silk ribbon bookmark:** it rests on the last page you wrote on; click the end showing above the book to turn there.
 
@@ -57,7 +57,7 @@ Everything written in the screenshots is sample content.
 - **Stays tidy when you write a lot:** a long to-do shrinks into two lines of smaller text; New ideas and Feedback lend each other spare lines; when a box is truly full, three dots in its corner show there is more.
 - **Plans and to-dos are one thing:** what you plan on the week page is that day's to-do list, so nothing has to be copied twice.
 - **Asks before carrying tasks over:** unfinished items are never pushed into today on their own; they move only when you click, and the move can be undone.
-- **Your writing stays on your Mac:** no account and no server. It backs up every day, can back up to your own iCloud, and exports in one click.
+- **Your writing stays on your Mac:** no account, and nothing is uploaded anywhere. It backs up every day, can back up to your own iCloud, and exports in one click.
 
 ## Download and install
 
@@ -72,7 +72,7 @@ Everything written in the screenshots is sample content.
 
 **The first time it opens**, the app sets itself to open at login, and macOS may show a "Login item added" notice. This is the default. If you don't want it, right-click the book on your desktop and untick Open at login; tick it again any time to turn it back on.
 
-**Updating:** download the new version and replace the old app in Applications. Your writing is stored separately and is kept.
+**Updating:** from 1.1 on, the app tells you when a new version is out (it checks at most once a day); click Download. Replace the old app in Applications with the new one. Your writing is stored separately and is kept. Version 1.0 has no prompt, so if you have 1.0, download the new version from the links above and replace it.
 
 **Uninstalling:** right-click the book, choose Quit and remove from desktop, then drag the app from Applications to the Bin. Your writing is not deleted automatically; to remove it too, delete the folder listed under "Where your writing is kept".
 
@@ -104,7 +104,7 @@ To use a different font, put a `.ttf` file you are licensed to use at `fonts/han
   - Chinese version: `~/Library/Application Support/玉兰手帐/`
 - That folder holds the record file and a backup for every day. Right-click the book and choose Open the records folder to go there.
 - If you turn on Back up to iCloud automatically in the right-click menu, a copy also goes to your own iCloud Drive ("Magnolia Planner Backups" for the English version, "玉兰手帐备份" for the Chinese one). It is off by default, so backups stay on your Mac unless you turn it on.
-- The app does not connect to the internet and sends nothing to any server. The web version keeps nothing.
+- The app goes online for one thing only: at most once a day it asks GitHub whether there is a newer version. It asks for the version number only and never sends anything you wrote; if there is a new version it shows a prompt, and only clicking Download opens the download page. It works fine offline. The web version keeps nothing.
 
 ## Files
 

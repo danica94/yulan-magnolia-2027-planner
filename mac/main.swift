@@ -166,7 +166,7 @@ enum Export {
                 p(name(k, T("M月d日 EEEE", "EEEE, MMMM d")), 13, bold: true, before: 14)
                 part(T("心情", "Mood"), mood[x["mood"] as? Int ?? 0] ?? "")
                 part("Today", s(x, "today"))
-                for (h, r) in [("Top priority", 0..<4), ("To do list", 4..<99)] { part(h, todos(x, r).map { ($0.1 ? "☑ " : "☐ ") + $0.0 }.joined(separator: "\n")) }
+                for (h, r) in [("Top priority", 0..<4), ("Other to do", 4..<99)] { part(h, todos(x, r).map { ($0.1 ? "☑ " : "☐ ") + $0.0 }.joined(separator: "\n")) }
                 part(T("一周安排", "Week plan"), plan(x)); part("New ideas", s(x, "idea")); part("Feedback", s(x, "fb"))
             }
         }
@@ -255,6 +255,45 @@ final class Reader: WKWebView {
     }
 }
 
+// MARK: 新版本提醒：每天最多向 GitHub 问一次最新版本号。只读版本号，不发送任何手帐内容；没网就安静跳过
+enum Update {
+    static let page = URL(string: "https://github.com/danica94/yulan-planner/releases/latest")!
+    static var api: URL {
+        #if TEST
+        if let p = ProcessInfo.processInfo.environment["YULAN_UPDATE"] { return URL(string: p)! }
+        #endif
+        return URL(string: "https://api.github.com/repos/danica94/yulan-planner/releases/latest")!
+    }
+    static var current: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0" }
+    static func parts(_ v: String) -> [Int] { v.trimmingCharacters(in: CharacterSet(charactersIn: "vV ")).split(separator: ".").map { Int($0) ?? 0 } }
+    static func newer(_ a: String, than b: String) -> Bool {
+        let x = parts(a), y = parts(b)
+        for i in 0..<max(x.count, y.count) { let m = i < x.count ? x[i] : 0, n = i < y.count ? y[i] : 0; if m != n { return m > n } }
+        return false
+    }
+    static func alert(_ v: String) -> NSAlert {
+        let a = NSAlert(); a.messageText = T("玉兰手帐有新版本 \(v)", "A new version of Magnolia Planner is available: \(v)")
+        a.informativeText = T("下载后用新的 app 替换掉旧的就行，你写的内容不会受影响。\n\n你现在用的是 \(Update.current)。",
+                          "Download it and replace the old app with the new one. Your writing is not affected.\n\nYou have \(Update.current).")
+        a.addButton(withTitle: T("去下载", "Download")); a.addButton(withTitle: T("以后再说", "Not now"))
+        return a
+    }
+    // 结果：.some(版本号) 有新版；.some(nil) 已是最新；nil 没问到（没网等）
+    static func fetch(_ done: @escaping (String??) -> Void) {
+        var r = URLRequest(url: api, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        r.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        URLSession.shared.dataTask(with: r) { d, resp, _ in
+            var out: String?? = nil
+            if let d = d, (resp as? HTTPURLResponse).map({ $0.statusCode == 200 }) ?? true,
+               let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let tag = j["tag_name"] as? String {
+                let v = tag.trimmingCharacters(in: CharacterSet(charactersIn: "vV "))
+                out = .some(newer(v, than: current) ? v : nil)
+            }
+            DispatchQueue.main.async { done(out) }
+        }.resume()
+    }
+}
+
 final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelegate, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, WKScriptMessageHandlerWithReply {
     let ud = UserDefaults.standard
     var desk: NSWindow!, book: Book!, win: NSWindow?, web: Reader?, ready = false, want = false, first = true, rest: Timer?, t0 = Date()
@@ -262,6 +301,20 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
     func applicationDidFinishLaunching(_ n: Notification) {
         NSApp.setActivationPolicy(.accessory)
         NSApp.applicationIconImage = NSImage(contentsOf: Bundle.main.url(forResource: "AppIcon", withExtension: "icns")!)
+        #if TEST
+        if ProcessInfo.processInfo.environment["YULAN_UPDATE"] != nil {
+            print("version", Update.current, "| 1.10>1.9", Update.newer("1.10", than: "1.9"), "| 1.1>1.1", Update.newer("v1.1", than: "1.1"), "| 1.0>1.1", Update.newer("1.0", than: "1.1"))
+            Update.fetch { r in
+                print("update:", r == nil ? "no answer" : (r! == nil ? "up to date" : "new \(r!!)"))
+                if let v = r ?? nil, let out = ProcessInfo.processInfo.environment["YULAN_SHOT"] {
+                    let a = Update.alert(v); a.layout(); let c = a.window.contentView!
+                    if let b = c.bitmapImageRepForCachingDisplay(in: c.bounds) { c.cacheDisplay(in: c.bounds, to: b); try? b.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: out)) }
+                }
+                exit(0)
+            }
+            return
+        }
+        #endif
         buildMenu(); buildDesk()
         NotificationCenter.default.addObserver(self, selector: #selector(fitScreen), name: NSApplication.didChangeScreenParametersNotification, object: nil)
         #if !TEST
@@ -271,9 +324,23 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
                    "Please move Magnolia Planner to your Applications folder and open it from there.\n\nYou can use it now and your writing is saved, but Open at login only works once it has been moved."))
         } else if !ud.bool(forKey: "askedLogin") { ud.set(true, forKey: "askedLogin"); do { try SMAppService.mainApp.register() } catch { NSLog("login item: \(error)") } }
         NSLog("login item status %ld", SMAppService.mainApp.status.rawValue)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { self.checkUpdate() }
         #else
         Tester.start(self)
         #endif
+    }
+    // 每天第一次（启动后、或翻开本子时）问一次；问到了才记下今天，没网下次再问
+    func checkUpdate() {
+        let day = ISO8601DateFormatter.string(from: Date(), timeZone: .current, formatOptions: [.withFullDate])
+        if ud.string(forKey: "updateDay") == day { return }
+        Update.fetch { r in
+            guard let r = r else { return }
+            self.ud.set(day, forKey: "updateDay")
+            guard let v = r else { return }
+            NSApp.activate(ignoringOtherApps: true)
+            let a = Update.alert(v)
+            if a.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(Update.page) }
+        }
     }
     func applicationShouldHandleReopen(_ a: NSApplication, hasVisibleWindows f: Bool) -> Bool { open(); return false }
 
@@ -411,6 +478,9 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelega
     }
     @objc func open() {
         rest?.invalidate(); want = true
+        #if !TEST
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { self.checkUpdate() }
+        #endif
         if web == nil { load() }
         let w = window(); if w.contentView !== web { w.contentView = web }
         if ready { show() } else { DispatchQueue.main.asyncAfter(deadline: .now() + 4) { if self.want { self.show() } } }
