@@ -34,7 +34,7 @@ echo
 echo "正在生成，大约需要一两分钟…… · Building, this takes a minute or two..."
 if ! python3 build.py --mac $FLAG; then
   echo
-  echo "没能生成。上面的英文提示说明了哪里出错。改回刚才的修改再试，或者在 GitHub 的 Issues 里把提示贴给我。"
+  echo "没能生成。上面的提示说明了哪里出错。改回刚才的修改再试，或者在 GitHub 的 Issues 里把提示贴给我。"
   echo "The build failed; the messages above say why. Undo your last change and try again, or post them in Issues on GitHub."
   pause 1
 fi
@@ -53,7 +53,10 @@ if [ -z "$YULAN_INSTALL_TO" ] && osascript -e "application id \"$ID\" is running
     pause 1
   fi
 fi
-if ! { rm -rf "$DEST" 2>/dev/null; ditto "build/$APP" "$DEST" 2>/dev/null; }; then
+# 先把新的完整复制到旁边，成功了才删旧的、换上新的；中途失败时旧的 app 还在
+rm -rf "$DEST.new" 2>/dev/null
+if ! { ditto "build/$APP" "$DEST.new" 2>/dev/null && rm -rf "$DEST" 2>/dev/null && mv "$DEST.new" "$DEST" 2>/dev/null; }; then
+  rm -rf "$DEST.new" 2>/dev/null
   echo "没能放进「应用程序」。已经打开 build 文件夹：把里面的 app 拖进「应用程序」，选「替换」就好。"
   echo "Could not put it into Applications. The build folder is now open: drag the app into Applications and choose Replace."
   open build

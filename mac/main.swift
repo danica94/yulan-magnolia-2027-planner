@@ -257,12 +257,12 @@ final class Reader: WKWebView {
 
 // MARK: 新版本提醒：每天最多向 GitHub 问一次最新版本号。只读版本号，不发送任何手帐内容；没网就安静跳过
 enum Update {
-    static let page = URL(string: "https://github.com/danica94/yulan-planner/releases/latest")!
+    static let page = URL(string: "https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest")!
     static var api: URL {
         #if TEST
         if let p = ProcessInfo.processInfo.environment["YULAN_UPDATE"] { return URL(string: p)! }
         #endif
-        return URL(string: "https://api.github.com/repos/danica94/yulan-planner/releases/latest")!
+        return URL(string: "https://api.github.com/repos/danica94/yulan-magnolia-2027-planner/releases/latest")!
     }
     static var current: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0" }
     static func parts(_ v: String) -> [Int] { v.trimmingCharacters(in: CharacterSet(charactersIn: "vV ")).split(separator: ".").map { Int($0) ?? 0 } }

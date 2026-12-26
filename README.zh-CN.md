@@ -6,10 +6,10 @@
 
 ### ⬇︎ 下载（Mac）
 
-- **[下载中文版（玉兰手帐）](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)**
-- [下载英文版（Magnolia Planner）](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)
+- **[下载中文版（玉兰手帐）](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Yulan-Planner-Chinese.zip)**
+- [下载英文版（Magnolia Planner）](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Magnolia-Planner-English.zip)
 
-点了就会开始下载，约 43 MB。所有版本都在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest)。
+点了就会开始下载，约 43 MB。所有版本都在 [Releases 页面](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest)。
 
 想换字体、自己改代码的话，不用下载上面的 app，看"[想自己改代码](#想自己改代码)"。
 
@@ -64,7 +64,7 @@
 
 ## 下载和安装
 
-1. 下载你想要的版本：[中文版](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)，或者[英文版](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)。也可以在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest) 里找。
+1. 下载你想要的版本：[中文版](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Yulan-Planner-Chinese.zip)，或者[英文版](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Magnolia-Planner-English.zip)。也可以在 [Releases 页面](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest) 里找。
 2. 双击解压，**把 app 拖进"应用程序"文件夹**，再从那里打开。如果直接在"下载"文件夹里打开，也能正常用，但开机自动出现不会生效。
 3. 第一次打开会被 macOS 拦下，按上面"下载"下方的四步操作一次就好（点"完成" → 系统设置 → 隐私与安全性 → 仍要打开）。之后再打开就不会提示了。
 4. 桌面上会出现一本合起来的小书，点它就翻开到今天。
@@ -87,14 +87,14 @@
 
 | 你想 | 下载什么 | 在哪里下载 |
 |---|---|---|
-| 直接用这本手帐 | 做好的 app（`.zip`） | 页面最上面的"下载"链接，或者 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest) |
+| 直接用这本手帐 | 做好的 app（`.zip`） | 页面最上面的"下载"链接，或者 [Releases 页面](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest) |
 | 换字体、改样子、改功能 | 源码 | 仓库主页上绿色的 **Code** 按钮 → **Download ZIP** |
 
 Releases 里的 app 是做好的成品，没法直接改。想改的话，下载源码，改完后双击一个文件，就会自动生成新的 app，并替换掉旧的。一共三步：
 
 ### 1. 下载源码
 
-打开[仓库主页](https://github.com/danica94/yulan-planner)，点文件列表上方绿色的 **Code** 按钮，选 **Download ZIP**，然后解压。不用注册 GitHub。
+打开[仓库主页](https://github.com/danica94/yulan-magnolia-2027-planner)，点文件列表上方绿色的 **Code** 按钮，选 **Download ZIP**，然后解压。不用注册 GitHub。
 
 ### 2. 改你想改的地方
 
@@ -126,7 +126,7 @@ Releases 里的 app 是做好的成品，没法直接改。想改的话，下载
 | `python3 build.py` | 中文网页版 `build/玉兰手帐.html` |
 | `python3 build.py --en` | 英文网页版 `build/Magnolia Planner.html` |
 
-网页版用 Chrome 或 Safari 打开就能看，但写的东西不会保存，适合改完先看看效果。也可以用 `git clone https://github.com/danica94/yulan-planner.git` 下载源码。
+网页版用 Chrome 或 Safari 打开就能看，但写的东西不会保存，适合改完先看看效果。也可以用 `git clone https://github.com/danica94/yulan-magnolia-2027-planner.git` 下载源码。
 
 </details>
 

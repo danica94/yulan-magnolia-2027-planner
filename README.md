@@ -6,10 +6,10 @@ A digital planner for December 2026 to December 2027, made to look and feel like
 
 ### ⬇︎ Download (Mac)
 
-- **[Download the English version (Magnolia Planner)](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)**
-- [Download the Chinese version (玉兰手帐)](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)
+- **[Download the English version (Magnolia Planner)](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Magnolia-Planner-English.zip)**
+- [Download the Chinese version (玉兰手帐)](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Yulan-Planner-Chinese.zip)
 
-The download starts straight away (about 43 MB). Every version is on the [Releases page](https://github.com/danica94/yulan-planner/releases/latest).
+The download starts straight away (about 43 MB). Every version is on the [Releases page](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest).
 
 Want to change the font or the code? You don't need the app above; see [Changing the code yourself](#changing-the-code-yourself).
 
@@ -63,7 +63,7 @@ Everything written in the screenshots is sample content.
 
 ## Download and install
 
-1. Download the version you want: [English](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip) or [Chinese](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip). They are also on the [Releases page](https://github.com/danica94/yulan-planner/releases/latest).
+1. Download the version you want: [English](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Magnolia-Planner-English.zip) or [Chinese](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest/download/Yulan-Planner-Chinese.zip). They are also on the [Releases page](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest).
 2. Unzip it, **drag the app into Applications**, and open it from there. It also works if you open it straight from Downloads, but Open at login won't take effect.
 3. macOS blocks the first launch: follow the four steps under "Download" above once (Done → System Settings → Privacy & Security → Open Anyway). After that it opens normally.
 4. A small closed book appears on your desktop. Click it to open the planner at today.
@@ -86,14 +86,14 @@ First, which one do you want?
 
 | You want to | Download | Where |
 |---|---|---|
-| Just use the planner | The finished app (`.zip`) | The Download links at the top of this page, or the [Releases page](https://github.com/danica94/yulan-planner/releases/latest) |
+| Just use the planner | The finished app (`.zip`) | The Download links at the top of this page, or the [Releases page](https://github.com/danica94/yulan-magnolia-2027-planner/releases/latest) |
 | Change the font, the look or how it works | The source code | The green **Code** button on the repository page → **Download ZIP** |
 
 The app on the Releases page is finished and can't be edited. To change something, download the source code, make your change, then double-click one file: it builds the new app and replaces the old one. Three steps:
 
 ### 1. Download the source code
 
-Open the [repository page](https://github.com/danica94/yulan-planner), click the green **Code** button above the file list, choose **Download ZIP**, and unzip it. You don't need a GitHub account.
+Open the [repository page](https://github.com/danica94/yulan-magnolia-2027-planner), click the green **Code** button above the file list, choose **Download ZIP**, and unzip it. You don't need a GitHub account.
 
 ### 2. Make your changes
 
@@ -125,7 +125,7 @@ The first time only, there are two extra steps:
 | `python3 build.py --en` | English web version, `build/Magnolia Planner.html` |
 | `python3 build.py` | Chinese web version, `build/玉兰手帐.html` |
 
-Open a web version in Chrome or Safari to check your changes; it does not save anything. You can also get the source with `git clone https://github.com/danica94/yulan-planner.git`.
+Open a web version in Chrome or Safari to check your changes; it does not save anything. You can also get the source with `git clone https://github.com/danica94/yulan-magnolia-2027-planner.git`.
 
 </details>
 
