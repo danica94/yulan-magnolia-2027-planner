@@ -9,7 +9,17 @@
 - **[下载中文版（玉兰手帐）](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)**
 - [下载英文版（Magnolia Planner）](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)
 
-点了就会开始下载，约 43 MB。下载后怎么安装、第一次打开被拦怎么办，见下面的"[下载和安装](#下载和安装)"。所有版本都在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest)。
+点了就会开始下载，约 43 MB。所有版本都在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest)。
+
+> [!IMPORTANT]
+> **第一次打开会被 macOS 拦下，这是正常的，不是病毒。**会弹出"未打开'玉兰手帐'"的提示，原因是我没有付费做苹果的签名认证。按下面做一次，以后就能正常打开：
+>
+> 1. 弹窗里点 **"完成"**（**不要**点"移到废纸篓"）。
+> 2. 打开 **"系统设置" → "隐私与安全性"**，一直往下滚到"安全性"那一栏。
+> 3. 会看到"已阻止'玉兰手帐'以保护 Mac"，点旁边的 **"仍要打开"**，输入电脑密码。
+> 4. 再打开一次 app，弹窗里再点 **"仍要打开"**。
+>
+> "仍要打开"按钮只会在你尝试打开后的大约一小时内出现。如果找不到，先双击 app 再试一次，然后马上去系统设置里找。
 
 ![封面](docs/cover.jpg)
 ![日页](docs/day.jpg)
@@ -54,7 +64,7 @@
 
 1. 下载你想要的版本：[中文版](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)，或者[英文版](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)。也可以在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest) 里找。
 2. 双击解压，**把 app 拖进"应用程序"文件夹**，再从那里打开。如果直接在"下载"文件夹里打开，也能正常用，但开机自动出现不会生效。
-3. 第一次打开时，macOS 会提示"无法验证开发者"。这是因为我没有付费做苹果的签名认证，app 本身没有问题。点"完成"，然后打开"系统设置 → 隐私与安全性"，往下翻找到这个 app，点"仍要打开"，输入电脑密码。之后再打开就不会提示了。
+3. 第一次打开会被 macOS 拦下，按上面"下载"下方的四步操作一次就好（点"完成" → 系统设置 → 隐私与安全性 → 仍要打开）。之后再打开就不会提示了。
 4. 桌面上会出现一本合起来的小书，点它就翻开到今天。
 
 **可以用到什么时候：**这本手帐从 2026 年 12 月到 2027 年 12 月，再往后就没有页了。
