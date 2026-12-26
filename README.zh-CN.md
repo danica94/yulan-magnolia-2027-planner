@@ -4,6 +4,13 @@
 
 一本电子手帐，从 2026 年 12 月用到 2027 年 12 月。它长得像一本纸质笔记本，可以一页页翻，每页都画着玉兰。有网页版和 Mac 桌面版，也有英文版（Magnolia Planner）。
 
+### ⬇︎ 下载（Mac）
+
+- **[下载中文版（玉兰手帐）](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)**
+- [下载英文版（Magnolia Planner）](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)
+
+点了就会开始下载，约 43 MB。下载后怎么安装、第一次打开被拦怎么办，见下面的"[下载和安装](#下载和安装)"。所有版本都在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest)。
+
 ![封面](docs/cover.jpg)
 ![日页](docs/day.jpg)
 ![周页](docs/week.jpg)
@@ -45,7 +52,7 @@
 
 ## 下载和安装
 
-1. 打开这个仓库的 **Releases** 页面，下载你想要的版本：中文版下载 `Yulan-Planner-Chinese.zip`，英文版下载 `Magnolia-Planner-English.zip`。
+1. 下载你想要的版本：[中文版](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)，或者[英文版](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)。也可以在 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest) 里找。
 2. 双击解压，**把 app 拖进"应用程序"文件夹**，再从那里打开。如果直接在"下载"文件夹里打开，也能正常用，但开机自动出现不会生效。
 3. 第一次打开时，macOS 会提示"无法验证开发者"。这是因为我没有付费做苹果的签名认证，app 本身没有问题。点"完成"，然后打开"系统设置 → 隐私与安全性"，往下翻找到这个 app，点"仍要打开"，输入电脑密码。之后再打开就不会提示了。
 4. 桌面上会出现一本合起来的小书，点它就翻开到今天。

@@ -4,6 +4,13 @@
 
 A digital planner for December 2026 to December 2027, made to look and feel like a paper notebook: you turn its pages, and every page has its own magnolia. It comes as a web page and as a Mac desktop app, each in English (Magnolia Planner) and Chinese (玉兰手帐).
 
+### ⬇︎ Download (Mac)
+
+- **[Download the English version (Magnolia Planner)](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip)**
+- [Download the Chinese version (玉兰手帐)](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip)
+
+The download starts straight away (about 43 MB). For installing, and what to do when macOS blocks the first launch, see [Download and install](#download-and-install). Every version is on the [Releases page](https://github.com/danica94/yulan-planner/releases/latest).
+
 ![Cover](docs/en/cover.jpg)
 ![A day](docs/en/day.jpg)
 ![A week](docs/en/week.jpg)
@@ -44,7 +51,7 @@ Everything written in the screenshots is sample content.
 
 ## Download and install
 
-1. Open this repository's **Releases** page and download the version you want: `Magnolia-Planner-English.zip` (English) or `Yulan-Planner-Chinese.zip` (Chinese).
+1. Download the version you want: [English](https://github.com/danica94/yulan-planner/releases/latest/download/Magnolia-Planner-English.zip) or [Chinese](https://github.com/danica94/yulan-planner/releases/latest/download/Yulan-Planner-Chinese.zip). They are also on the [Releases page](https://github.com/danica94/yulan-planner/releases/latest).
 2. Unzip it, **drag the app into Applications**, and open it from there. It also works if you open it straight from Downloads, but Open at login won't take effect.
 3. The first time you open it, macOS says it cannot verify the developer. This is because the author has not paid for Apple's signing and notarization, not because anything is wrong with the app. Click Done, then open System Settings → Privacy & Security, scroll down to the app and click Open Anyway, and enter your Mac's password. After that it opens normally.
 4. A small closed book appears on your desktop. Click it to open the planner at today.
