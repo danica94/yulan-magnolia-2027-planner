@@ -15,7 +15,11 @@ b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 
 GRAIN = "url(\"data:image/svg+xml," + urllib.parse.quote("<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55 .7' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .49  0 0 0 0 .42  .26 0 0 0 -.075'/></filter><rect width='420' height='420' fill='#fff'/><rect width='420' height='420' filter='url(#n)'/></svg>") + "\")"
 # 手写字体：fonts/hand.ttf 优先（自己换的字体），否则用随仓库附带的霞鹜文楷（SIL OFL 1.1）
-HAND = P('fonts', 'hand.ttf') if os.path.exists(P('fonts', 'hand.ttf')) else P('fonts', 'LXGWWenKai-Regular.ttf')
+# 自己的字体：fonts/ 里除霞鹜文楷以外的 .ttf/.otf，放进去就用，不用改名；只能放一个
+MINE = sorted(f for f in os.listdir(P('fonts')) if f.lower().endswith(('.ttf', '.otf')) and f != 'LXGWWenKai-Regular.ttf' and not f.startswith('.'))
+if len(MINE) > 1:
+    sys.exit('fonts/ 里有不止一个字体，请只留一个 / More than one font in fonts/, keep only one: ' + ', '.join(MINE))
+HAND = P('fonts', MINE[0]) if MINE else P('fonts', 'LXGWWenKai-Regular.ttf')
 EN = '--en' in sys.argv
 NAME = 'Magnolia Planner' if EN else '玉兰手帐'
 
@@ -38,7 +42,7 @@ def assemble(html, flip):
         s = s.replace('COVER' + q, 'data:image/jpeg;base64,' + b64(P('art', 'covers', f'cov{q}.jpg')))
     # 手写字体可选；没有就退回系统楷体
     if os.path.exists(HAND):
-        s = s.replace('__HAND__', 'data:font/ttf;base64,' + b64(HAND))
+        s = s.replace('__HAND__', ('data:font/otf;base64,' if HAND.lower().endswith('.otf') else 'data:font/ttf;base64,') + b64(HAND))
     else:
         i = s.index('@font-face{font-family:"Yulan Hand"'); j = s.index('}', i) + 1
         s = s[:i] + s[j:]

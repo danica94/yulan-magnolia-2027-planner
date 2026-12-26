@@ -90,31 +90,34 @@
 | 直接用这本手帐 | 做好的 app（`.zip`） | 页面最上面的"下载"链接，或者 [Releases 页面](https://github.com/danica94/yulan-planner/releases/latest) |
 | 换字体、改样子、改功能 | 源码 | 仓库主页上绿色的 **Code** 按钮 → **Download ZIP** |
 
-Releases 里的 app 是做好的成品，没法直接改。想改的话，要下载源码，改完以后自己生成一个新的 app，再把旧的换掉。
+Releases 里的 app 是做好的成品，没法直接改。想改的话，下载源码，改完后双击一个文件，就会自动生成新的 app，并替换掉旧的。一共三步：
 
 ### 1. 下载源码
 
-打开[仓库主页](https://github.com/danica94/yulan-planner)，点文件列表上方绿色的 **Code** 按钮，选 **Download ZIP**，然后解压。不用注册 GitHub，也不用会 git。会用 git 的话，也可以直接 `git clone https://github.com/danica94/yulan-planner.git`。
+打开[仓库主页](https://github.com/danica94/yulan-planner)，点文件列表上方绿色的 **Code** 按钮，选 **Download ZIP**，然后解压。不用注册 GitHub。
 
-### 2. 装好工具（只需要装一次）
+### 2. 改你想改的地方
 
-在"终端"里运行 `xcode-select --install`，按提示安装。生成 app 需要的工具（包括 Python 3）会一起装好。
-
-### 3. 改你想改的地方
-
-| 想改什么 | 改哪里 |
+| 想改什么 | 怎么改 |
 |---|---|
-| 写字用的字体 | 把你有权使用的字体文件放到 `fonts/hand.ttf`，见 [fonts/README.md](fonts/README.md) |
-| 页面的样子、文字、排版和功能 | `web/book.html` |
-| 英文版里的文字 | `i18n/en.py` |
-| 封面和插画 | `art/` |
-| 桌面上的小书、保存、备份、导出 | `mac/main.swift` |
+| 写字用的字体 | 把你有权使用的字体文件（`.ttf` 或 `.otf`）直接放进 `fonts` 文件夹，不用改名。只能放一个 |
+| 页面的样子、文字、排版和功能 | 改 `web/book.html` |
+| 英文版里的文字 | 改 `i18n/en.py` |
+| 封面和插画 | 换 `art/` 里的图片 |
+| 桌面上的小书、保存、备份、导出 | 改 `mac/main.swift` |
 
 每个文件是做什么的，见下面的"[文件结构](#文件结构)"。
 
-### 4. 生成
+### 3. 双击「生成并安装 Build and install」
 
-在"终端"里先输入 `cd `（cd 后面加一个空格），把解压出来的文件夹拖进终端窗口，按回车。然后运行下面的命令：
+双击文件夹里的 **生成并安装 Build and install.command**，在弹出的窗口里输入 1（中文版）或 2（英文版），按回车。它会自己生成新的 app，替换掉"应用程序"里的旧 app，再打开。写过的内容不会丢，自己生成的 app 打开时也不会被系统拦下。
+
+第一次用时会多两步，只有第一次需要：
+- **macOS 会拦一下这个文件**，和第一次打开 app 时一样。点"完成"，再去"系统设置 → 隐私与安全性"，点"仍要打开"。
+- **会提示安装苹果的开发工具。**点"安装"，等几分钟装好后，再双击一次这个文件。
+
+<details>
+<summary>会用终端的话，也可以直接运行命令</summary>
 
 | 命令 | 生成的文件 |
 |---|---|
@@ -123,16 +126,9 @@ Releases 里的 app 是做好的成品，没法直接改。想改的话，要下
 | `python3 build.py` | 中文网页版 `build/玉兰手帐.html` |
 | `python3 build.py --en` | 英文网页版 `build/Magnolia Planner.html` |
 
-网页版用 Chrome 或 Safari 打开就能看，但写的东西不会保存，适合改完先看看效果。
+网页版用 Chrome 或 Safari 打开就能看，但写的东西不会保存，适合改完先看看效果。也可以用 `git clone https://github.com/danica94/yulan-planner.git` 下载源码。
 
-### 5. 换掉已经装好的 app
-
-1. 保险起见，先右键桌面上的小书，选"一键导出"，备份一份内容。
-2. 再右键小书，选"退出，并从桌面收起"。
-3. 把 `build` 文件夹里新生成的 app 拖进"应用程序"，提示已有同名文件时选"替换"。
-4. 打开新的 app。
-
-**写过的内容不会丢。**自己生成的 app 和下载的 app 读的是同一个存放记录的文件夹，换了以后内容都还在。自己生成的 app 打开时也不会被系统拦下。
+</details>
 
 ### 要注意的
 
@@ -145,7 +141,7 @@ Releases 里的 app 是做好的成品，没法直接改。想改的话，要下
 
 霞鹜文楷用的是 [SIL Open Font License 1.1](fonts/OFL.txt)，可以免费使用，也可以跟着软件一起发布。它的许可证和这个项目的许可证是分开的。
 
-想换成别的字体，把你有权使用的 `.ttf` 文件放到 `fonts/hand.ttf`，重新生成一次就行。具体见 [fonts/README.md](fonts/README.md)。
+想换成别的字体，把你有权使用的字体文件（`.ttf` 或 `.otf`）直接放进 `fonts` 文件夹，再按上面的方法重新生成一次就行。具体见 [fonts/README.md](fonts/README.md)。
 
 ## 你写的内容存在哪里
 
@@ -171,6 +167,7 @@ Releases 里的 app 是做好的成品，没法直接改。想改的话，要下
 | `tests/` | 检查页面的脚本 |
 | `i18n/en.py` | 英文版的翻译：页面里每一句中文对应的英文 |
 | `build.py` | 生成网页版和桌面版 |
+| `生成并安装 Build and install.command` | 双击后生成桌面版，并替换已经装好的 app |
 
 插画和封面是我用自己写的一个渲染程序在电脑上画出来的。那个程序没有放进这个仓库，所以这里放的是画好的图片。
 

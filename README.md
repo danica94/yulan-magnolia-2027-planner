@@ -89,31 +89,34 @@ First, which one do you want?
 | Just use the planner | The finished app (`.zip`) | The Download links at the top of this page, or the [Releases page](https://github.com/danica94/yulan-planner/releases/latest) |
 | Change the font, the look or how it works | The source code | The green **Code** button on the repository page → **Download ZIP** |
 
-The app on the Releases page is finished and can't be edited. To change something, download the source code, build your own app from it, and replace the old one.
+The app on the Releases page is finished and can't be edited. To change something, download the source code, make your change, then double-click one file: it builds the new app and replaces the old one. Three steps:
 
 ### 1. Download the source code
 
-Open the [repository page](https://github.com/danica94/yulan-planner), click the green **Code** button above the file list, choose **Download ZIP**, and unzip it. You don't need a GitHub account or git. If you use git: `git clone https://github.com/danica94/yulan-planner.git`.
+Open the [repository page](https://github.com/danica94/yulan-planner), click the green **Code** button above the file list, choose **Download ZIP**, and unzip it. You don't need a GitHub account.
 
-### 2. Install the tools (once)
+### 2. Make your changes
 
-Run `xcode-select --install` in Terminal and follow the prompts. It installs everything needed to build the app, Python 3 included.
-
-### 3. Make your changes
-
-| To change | Edit |
+| To change | How |
 |---|---|
-| The handwriting font | Put a `.ttf` you have the right to use at `fonts/hand.ttf`; see [fonts/README.md](fonts/README.md) |
-| The pages: look, wording, layout and features | `web/book.html` |
-| The English wording | `i18n/en.py` |
-| The covers and illustrations | `art/` |
-| The book on the desktop, saving, backups and export | `mac/main.swift` |
+| The handwriting font | Drop a font file you have the right to use (`.ttf` or `.otf`) into the `fonts` folder, no renaming needed. One font only |
+| The pages: look, wording, layout and features | Edit `web/book.html` |
+| The English wording | Edit `i18n/en.py` |
+| The covers and illustrations | Replace the pictures in `art/` |
+| The book on the desktop, saving, backups and export | Edit `mac/main.swift` |
 
 What every file does is listed under [Files](#files).
 
-### 4. Build it
+### 3. Double-click "Build and install"
 
-In Terminal, type `cd ` (with a space), drag the unzipped folder into the Terminal window and press Return. Then run:
+Double-click **生成并安装 Build and install.command** in the folder, type 1 (Chinese) or 2 (English) in the window that opens, and press Return. It builds the new app, replaces the one in Applications and opens it. Your writing is kept, and an app you build yourself opens without the macOS warning.
+
+The first time only, there are two extra steps:
+- **macOS blocks the file**, just as it blocks the app the first time. Click Done, then go to System Settings → Privacy & Security and click Open Anyway.
+- **You are asked to install Apple's developer tools.** Click Install, wait a few minutes for it to finish, then double-click the file again.
+
+<details>
+<summary>If you use Terminal, you can run the commands yourself</summary>
 
 | Command | Builds |
 |---|---|
@@ -122,16 +125,9 @@ In Terminal, type `cd ` (with a space), drag the unzipped folder into the Termin
 | `python3 build.py --en` | English web version, `build/Magnolia Planner.html` |
 | `python3 build.py` | Chinese web version, `build/玉兰手帐.html` |
 
-Open a web version in Chrome or Safari to check your changes; it does not save anything.
+Open a web version in Chrome or Safari to check your changes; it does not save anything. You can also get the source with `git clone https://github.com/danica94/yulan-planner.git`.
 
-### 5. Replace the app you installed
-
-1. To be safe, right-click the book on your desktop and choose Export everything.
-2. Right-click the book again and choose Quit and remove from desktop.
-3. Drag the new app from the `build` folder into Applications and choose Replace.
-4. Open the new app.
-
-**Your writing is kept.** An app you build reads the same folder as the downloaded one, so everything you wrote is still there. An app you build yourself also opens without the macOS warning.
+</details>
 
 ### Good to know
 
@@ -142,7 +138,7 @@ Open a web version in Chrome or Safari to check your changes; it does not save a
 
 Handwritten text uses [LXGW WenKai](https://github.com/lxgw/LxgwWenKai), included in `fonts/`. The build puts it inside the web version and the app, so the planner looks the same on every Mac. In the English version, Latin letters use Iowan Old Style, which comes with every Mac; Chinese characters still use LXGW WenKai. LXGW WenKai is licensed under the [SIL Open Font License 1.1](fonts/OFL.txt), which allows free use and redistribution; its licence is separate from this project's.
 
-To use a different font, put a `.ttf` file you are licensed to use at `fonts/hand.ttf` and build again; it then replaces LXGW WenKai. See [fonts/README.md](fonts/README.md).
+To use a different font, drop a `.ttf` or `.otf` file you are licensed to use into the `fonts` folder and build again (see above); it then replaces LXGW WenKai. See [fonts/README.md](fonts/README.md).
 
 ## Where your writing is kept
 
@@ -168,6 +164,7 @@ To use a different font, put a `.ttf` file you are licensed to use at `fonts/han
 | `tests/` | Page check scripts |
 | `i18n/en.py` | English version: the English for every Chinese line in the page |
 | `build.py` | Builds the web version and the Mac app |
+| `生成并安装 Build and install.command` | Double-click to build the Mac app and replace the one you installed |
 
 The covers and illustrations were drawn locally by a custom renderer. That renderer is not part of this repository, so the finished images are included instead.
 
