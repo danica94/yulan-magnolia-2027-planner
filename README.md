@@ -99,7 +99,7 @@ Open the [repository page](https://github.com/danica94/yulan-magnolia-2027-plann
 
 | To change | How |
 |---|---|
-| The handwriting font | Drop a font file you have the right to use (`.ttf` or `.otf`) into the `fonts` folder, no renaming needed. One font only |
+| The handwriting font | Drop a font file you have the right to use (`.ttf` or `.otf`) into the `fonts` folder, no renaming needed. Only one, besides the LXGW WenKai already there |
 | The pages: look, wording, layout and features | Edit `web/book.html` |
 | The English wording | Edit `i18n/en.py` |
 | The covers and illustrations | Replace the pictures in `art/` |
