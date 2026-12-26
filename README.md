@@ -44,7 +44,7 @@ Everything written in the screenshots is sample content.
 
 ## Download and install
 
-1. Open this repository's **Releases** page and download the version you want: `Magnolia Planner.zip` (English) or `玉兰手帐.zip` (Chinese).
+1. Open this repository's **Releases** page and download the version you want: `Magnolia-Planner-English.zip` (English) or `Yulan-Planner-Chinese.zip` (Chinese).
 2. Unzip it, **drag the app into Applications**, and open it from there. It also works if you open it straight from Downloads, but Open at login won't take effect.
 3. The first time you open it, macOS says it cannot verify the developer. This is because the author has not paid for Apple's signing and notarization, not because anything is wrong with the app. Click Done, then open System Settings → Privacy & Security, scroll down to the app and click Open Anyway, and enter your Mac's password. After that it opens normally.
 4. A small closed book appears on your desktop. Click it to open the planner at today.
