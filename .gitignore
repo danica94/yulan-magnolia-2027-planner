@@ -1,0 +1,6 @@
+build/
+fonts/*
+!fonts/README.md
+!fonts/LXGWWenKai-Regular.ttf
+!fonts/OFL.txt
+.DS_Store
